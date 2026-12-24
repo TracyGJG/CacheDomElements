@@ -1,0 +1,29 @@
+{
+  "name": "@tgjgilmore/cache-dom-elements",
+  "version": "1.0.0",
+  "description": "Utility module supporting multi-property sorting.",
+  "main": "index.js",
+  "type": "module",
+  "files": [
+    "src/CacheDomElements.js"
+  ],
+  "scripts": {
+    "pub": "npm publish --access public",
+    "log": "npm login --scope=@tgjgilmore"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TracyGJG/CacheDomElements.git"
+  },
+  "keywords": [
+    "JS",
+    "DOM",
+    "Element retrieval"
+  ],
+  "author": "TGJ Gilmore <tracyg.gilmore+npm@gmail.com>",
+  "license": "CC0-1.0",
+  "bugs": {
+    "url": "https://github.com/TracyGJG/CacheDomElements/issues"
+  },
+  "homepage": "https://github.com/TracyGJG/CacheDomElements#readme"
+}

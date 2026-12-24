@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="shortcut icon" href="favicon.png" type="image/png" />
+    <title>Cache DOM Elements</title>
+  </head>
+  <body>
+    <main>
+      <div id="$div1">DIV ONE</div>
+      <div id="$div2">DIV TWO</div>
+    </main>
+    <main>
+      <div id="$div1">DIV ONE (dup)</div>
+      <div id="div2">DIV TWO (non-prefixed)</div>
+    </main>
+
+    <script type="module">
+      import CacheDomElements from './src/CacheDomElements.js';
+
+      {
+        const test = CacheDomElements(
+          document.querySelector('main:first-of-type'),
+        );
+        const result = Object.keys(test);
+        console.assert(result.length === 2, `Test failed: ${result.length}`);
+        console.log(result.join());
+        console.table(result.map((_) => test[_].textContent));
+      }
+      {
+        const test = CacheDomElements(
+          document.querySelector('main:nth-of-type(2)'),
+        );
+        const result = Object.keys(test);
+        console.assert(result.length === 1, `Test failed: ${result.length}`);
+        console.log(result.join());
+        console.table(result.map((_) => test[_].textContent));
+      }
+      {
+        const test = CacheDomElements();
+        const result = Object.keys(test);
+        console.assert(result.length === 2, `Test failed: ${result.length}`);
+        console.log(result.join());
+        console.table(result.map((_) => test[_].textContent));
+      }
+    </script>
+  </body>
+</html>
